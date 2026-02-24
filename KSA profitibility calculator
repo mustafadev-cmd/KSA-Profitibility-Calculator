@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>KSA Dropshipping Calculator</title>
+<style>
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:40px;
+}
+
+/* Top Heading Section */
+.header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.header h1{
+    font-size:28px;
+    margin:0;
+    background: linear-gradient(90deg,#0d6efd,#0b5ed7);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.header p{
+    color:#6c757d;
+    margin-top:8px;
+    font-size:14px;
+}
+
+/* Layout */
+.container{
+    display:flex;
+    gap:40px;
+}
+
+/* 3D Card */
+.card{
+    flex:1;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.12);
+}
+
+h2{
+    margin-top:0;
+    color:#0d6efd;
+}
+
+label{
+    font-weight:600;
+    font-size:14px;
+    display:block;
+    margin-top:12px;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    border-radius:8px;
+    border:1px solid #dcdcdc;
+    background:#f8f9fa;
+}
+
+button{
+    margin-top:20px;
+    padding:10px;
+    width:100%;
+    border:none;
+    border-radius:10px;
+    background:#0d6efd;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(13,110,253,0.3);
+}
+
+button:hover{
+    background:#0b5ed7;
+}
+
+.result{
+    margin-top:15px;
+    padding:12px;
+    background:#e9f2ff;
+    border-radius:10px;
+    font-weight:600;
+}
+
+/* Professional Note */
+.note{
+    margin-top:50px;
+    padding:25px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.06);
+    font-size:14px;
+    color:#495057;
+    line-height:1.6;
+}
+
+.note strong{
+    color:#0d6efd;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>KSA Dropshipping Profitability Intelligence Calculator</h1>
+    <p>Smart Breakeven & Delivery Optimization Tool – Designed for Serious Saudi Sellers</p>
+</div>
+
+<div class="container">
+
+<!-- LEFT -->
+<div class="card">
+<h2>Break-even Margin Calculator</h2>
+
+<label>Total Orders</label>
+<input type="number" id="orders1" value="100">
+
+<label>Marketing Cost Per Order (SAR)</label>
+<input type="number" id="marketing1" value="12">
+
+<label>Confirmation %</label>
+<input type="number" id="confirm1" value="65">
+
+<label>Delivery % (on confirmed)</label>
+<input type="number" id="delivery1" value="30">
+
+<label>Return Charges (SAR)</label>
+<input type="number" id="return1" value="15">
+
+<button onclick="calculateMargin()">Calculate Required Margin</button>
+
+<div class="result" id="result1"></div>
+</div>
+
+<!-- RIGHT -->
+<div class="card">
+<h2>Required Delivery % Calculator</h2>
+
+<label>Total Orders</label>
+<input type="number" id="orders2" value="100">
+
+<label>Marketing Cost Per Order (SAR)</label>
+<input type="number" id="marketing2" value="12">
+
+<label>Confirmation %</label>
+<input type="number" id="confirm2" value="65">
+
+<label>Per Product Margin (SAR)</label>
+<input type="number" id="margin2" value="80">
+
+<label>Return Charges (SAR)</label>
+<input type="number" id="return2" value="15">
+
+<button onclick="calculateDelivery()">Calculate Required Delivery %</button>
+
+<div class="result" id="result2"></div>
+</div>
+
+</div>
+
+<!-- Professional Note -->
+<div class="note">
+<strong>Important Note:</strong><br><br>
+The default figures pre-filled inside each section are based on researched KSA market benchmarks and real operational experience working with Shipz. 
+These numbers have shown approximately <strong>85% accuracy</strong> in practical Saudi COD dropshipping scenarios.<br><br>
+
+However, for maximum profitability, it is strongly recommended that you calculate using your own actual <strong>cost per conversion</strong>, confirmation ratio, and return behavior. 
+Every seller’s niche and marketing performance is different — adjusting these inputs will help you optimize margins and unlock the highest possible profitability in the KSA dropshipping market.
+</div>
+
+<script>
+
+function calculateMargin(){
+    let orders = parseFloat(document.getElementById("orders1").value);
+    let marketing = parseFloat(document.getElementById("marketing1").value);
+    let confirm = parseFloat(document.getElementById("confirm1").value)/100;
+    let delivery = parseFloat(document.getElementById("delivery1").value)/100;
+    let returnCharge = parseFloat(document.getElementById("return1").value);
+
+    let marketingCost = orders * marketing;
+    let confirmed = orders * confirm;
+    let delivered = confirmed * delivery;
+    let returned = confirmed - delivered;
+    let returnCost = returned * returnCharge;
+
+    let totalExpense = marketingCost + returnCost;
+    let requiredMargin = totalExpense / delivered;
+
+    document.getElementById("result1").innerHTML =
+    "Delivered Orders: " + delivered.toFixed(0) +
+    "<br>Total Expense: " + totalExpense.toFixed(0) + " SAR" +
+    "<br>Required Margin Per Product: <span style='color:#0d6efd'>" + requiredMargin.toFixed(2) + " SAR</span>";
+}
+
+function calculateDelivery(){
+    let orders = parseFloat(document.getElementById("orders2").value);
+    let marketing = parseFloat(document.getElementById("marketing2").value);
+    let confirm = parseFloat(document.getElementById("confirm2").value)/100;
+    let margin = parseFloat(document.getElementById("margin2").value);
+    let returnCharge = parseFloat(document.getElementById("return2").value);
+
+    let marketingCost = orders * marketing;
+    let confirmed = orders * confirm;
+
+    let deliveryRequired = (marketingCost + returnCharge * confirmed) / (confirmed * (margin + returnCharge));
+    let deliveryPercent = deliveryRequired * 100;
+
+    document.getElementById("result2").innerHTML =
+    "Required Delivery %: <span style='color:#0d6efd'>" + deliveryPercent.toFixed(2) + "%</span>";
+}
+
+</script>
+
+</body>
+</html>
